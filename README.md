@@ -1,1 +1,1 @@
-# Agentic-Research-Assistant
+# GymRAG
