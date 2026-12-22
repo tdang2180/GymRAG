@@ -1,0 +1,19 @@
+# API
+fastapi
+uvicorn
+
+# LLM / embeddings
+google-genai
+python-dotenv
+
+# Ingestion
+requests
+beautifulsoup4
+# playwright    # only if the text isn't in the HTML
+
+# Retrieval
+rank-bm25
+numpy
+
+# Eval
+scipy
