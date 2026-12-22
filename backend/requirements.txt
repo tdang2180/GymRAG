@@ -5,6 +5,7 @@ uvicorn
 # LLM / embeddings
 google-genai
 python-dotenv
+sentence-transformers
 
 # Ingestion
 requests

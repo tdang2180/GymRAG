@@ -1,2 +1,7 @@
 .env
 .gym_rag/
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
