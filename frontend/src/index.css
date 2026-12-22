@@ -1,0 +1,84 @@
+@import 'tailwindcss';
+
+/* Outfit everywhere. */
+@theme {
+  --font-sans:
+    'Outfit Variable', system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', sans-serif;
+}
+
+/*
+ * Theme tokens. Light is a clean white and light grey (Google Docs style);
+ * dark is true black and white (Reddit style). Components use the semantic
+ * classes below (bg-page, bg-surface, text-fg, ...) so they never need
+ * per-theme variants.
+ */
+:root {
+  color-scheme: light;
+  --page: #f8f9fa;
+  --surface: #ffffff;
+  --surface-hover: #f1f3f4;
+  --line: #dadce0;
+  --fg: #1f1f1f;
+  --muted: #5f6368;
+  --faint: #80868b;
+  --bubble: #202124;
+  --bubble-fg: #ffffff;
+  --err-bg: #fef2f2;
+  --err-fg: #991b1b;
+  --err-line: #fca5a5;
+}
+
+.dark {
+  color-scheme: dark;
+  --page: #000000;
+  --surface: #121212;
+  --surface-hover: #1a1a1a;
+  --line: #2e2e2e;
+  --fg: #ffffff;
+  --muted: #a8a8a8;
+  --faint: #7a7a7a;
+  --bubble: #272729;
+  --bubble-fg: #ffffff;
+  --err-bg: #2a1214;
+  --err-fg: #fecaca;
+  --err-line: #7f1d1d;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-bubble: var(--bubble);
+  --color-bubble-fg: var(--bubble-fg);
+  --color-err-bg: var(--err-bg);
+  --color-err-fg: var(--err-fg);
+  --color-err-line: var(--err-line);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--fg);
+  font-family: var(--font-sans);
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.cursor-blink {
+  animation: blink 1s steps(1) infinite;
+}
