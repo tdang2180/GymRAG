@@ -15,4 +15,4 @@ export const GYMS = [
 ]
 
 export const GITHUB_URL = 'https://github.com/tdang2180/GymRAG'
-export const NOTION_URL = 'https://www.notion.so'
+export const NOTION_URL = 'https://app.notion.com/p/GymRAG-425e592791008052951fcd8540bf3e68?'

@@ -16,6 +16,12 @@ export type StreamHandlers = {
 
 const DEFAULT_RETRY_SECONDS = 60
 
+// Shown when the backend can't be reached, for example when it is switched off to
+// save cost. A browser reports that as a failed fetch (a CORS error when Google's
+// front end answers 503 without CORS headers), so the cause can't be told apart.
+const OFFLINE_MESSAGE =
+  'The backend API is currently offline to save cost. You can run it locally following the Github instructions.'
+
 // Where the API lives, e.g. https://gymrag-xyz.a.run.app. Leave it unset in
 // development so requests go to /api and the Vite proxy forwards them.
 const API_URL = (import.meta.env.VITE_API_URL ?? '').replace(/\/+$/, '')
@@ -42,7 +48,13 @@ export async function askQuestion(
     })
   } catch {
     if (signal.aborted) return
-    handlers.onError('Could not reach the server.')
+    handlers.onError(OFFLINE_MESSAGE)
+    return
+  }
+
+  // 502, 503 and 504 come from the hosting platform when no instance is serving.
+  if ([502, 503, 504].includes(response.status)) {
+    handlers.onError(OFFLINE_MESSAGE)
     return
   }
 
