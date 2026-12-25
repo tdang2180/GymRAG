@@ -1,0 +1,27 @@
+Method: hybrid
+Answerable questions scored: 100
+Unanswerable questions (not scored yet): 0
+
+Hit@k: share of questions with at least one gold chunk in the top k
+  Hit@1: 0.680  (68/100, 95% CI 0.583 to 0.763)
+  Hit@2: 0.840  (84/100, 95% CI 0.756 to 0.899)
+  Hit@3: 0.880  (88/100, 95% CI 0.802 to 0.930)
+  Hit@4: 0.910  (91/100, 95% CI 0.838 to 0.952)
+  Hit@5: 0.920  (92/100, 95% CI 0.850 to 0.959)
+  MRR@5: 0.783  (average of 1/rank of the first gold chunk; 0 if missed)
+
+Recall@k: average share of each question's gold chunks found in the top k
+  Recall@1: 0.638  | all gold found: 60/100 (95% CI 0.502 to 0.691)
+  Recall@2: 0.827  | all gold found: 81/100 (95% CI 0.722 to 0.875)
+  Recall@3: 0.870  | all gold found: 86/100 (95% CI 0.779 to 0.915)
+  Recall@4: 0.900  | all gold found: 89/100 (95% CI 0.814 to 0.937)
+  Recall@5: 0.920  | all gold found: 92/100 (95% CI 0.850 to 0.959)
+
+Missed, no gold chunk in the top 5: q018, q037, q038, q048, q064, q067, q088, q092
+Incomplete, some gold chunks missing: none
+
+Notes
+  The 95% CI shows the uncertainty from having only a few questions; overlapping intervals
+  between two methods mean the difference may be noise.
+  Questions were written by an LLM from the chunks, so they may reuse the chunk's wording
+  and score higher than real user questions would.

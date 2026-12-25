@@ -5,3 +5,7 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+
+# LA Fitness chunk text files
+eval/snapshot/
+eval/results/*.csv
