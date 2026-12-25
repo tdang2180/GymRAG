@@ -16,10 +16,23 @@ def build_retriever(embedder: Embedder, chunks_builder=build_chunks):
     The app uses vector search because it scored best in the eval; BM25 and hybrid
     are kept for the comparison there.
     """
+    started = time.perf_counter()
     chunks = chunks_builder()
     if not chunks:
         raise RuntimeError("Ingestion produced no chunks")
-    return VectorRetriever(chunks, embedder, RETRIEVAL_TOP_K)
+    fetched = time.perf_counter()
+
+    # The embedding model loads on first use, so a cold start includes loading it.
+    retriever = VectorRetriever(chunks, embedder, RETRIEVAL_TOP_K)
+    finished = time.perf_counter()
+    logger.info(
+        "Index built: %d chunks; fetch and chunk %.1fs, embed %.1fs, total %.1fs",
+        len(chunks),
+        fetched - started,
+        finished - fetched,
+        finished - started,
+    )
+    return retriever
 
 
 class IndexStore:
@@ -38,11 +51,33 @@ class IndexStore:
         self._retriever = None
         self._refresh_at = 0.0
         self._refreshing = False
+        self._building = False  # the first build is running
+        self._failed = False  # the first build failed and has not been retried yet
+
+    @property
+    def state(self):
+        """"ready", "building" (first build running), "failed", or "idle" (not started).
+
+        Reads flags without the lock, so it answers right away even while the first
+        build holds the lock. A refresh of an existing index still reports "ready".
+        """
+        if self._retriever is not None:
+            return "ready"
+        if self._building:
+            return "building"
+        return "failed" if self._failed else "idle"
 
     def get(self):
         with self._lock:
             if self._retriever is None:
-                self._retriever = self._build()
+                self._building = True
+                try:
+                    self._retriever = self._build()
+                except Exception:
+                    self._failed = True
+                    raise
+                finally:
+                    self._building = False
                 self._refresh_at = time.monotonic() + self._ttl
             elif time.monotonic() >= self._refresh_at and not self._refreshing:
                 self._refreshing = True

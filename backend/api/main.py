@@ -9,6 +9,11 @@ from api.deps import get_retriever
 from api.routes import router
 from config import ALLOWED_ORIGINS, WARM_INDEX_ON_STARTUP
 
+# Uvicorn only configures its own loggers, so without this the app's INFO messages
+# (such as how long the index took to build) would not show in the server log.
+logging.basicConfig(level=logging.WARNING)
+logging.getLogger("rag").setLevel(logging.INFO)
+
 logger = logging.getLogger(__name__)
 
 

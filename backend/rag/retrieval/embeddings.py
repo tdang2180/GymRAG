@@ -15,12 +15,16 @@ class Embedder:
     def model(self):
         # Loaded on first use: the weights are large and slow to load.
         if self._model is None:
-            self._model = SentenceTransformer(self._model_name)
+            self._model = SentenceTransformer(self._model_name, model_kwargs={"dtype": "float32"})
         return self._model
 
     def embed_documents(self, texts: list[str]):
-        # Documents get no instruction prefix.
-        return np.asarray(self.model.encode(texts, batch_size=8, normalize_embeddings=True))
+        # Documents get no instruction prefix. The progress bar goes to the server log.
+        return np.asarray(
+            self.model.encode(
+                texts, batch_size=8, normalize_embeddings=True, show_progress_bar=True
+            )
+        )
 
     def embed_query(self, text: str):
         # Queries need the model's retrieval instruction in front of them.

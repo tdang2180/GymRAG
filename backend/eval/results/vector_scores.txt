@@ -3,22 +3,22 @@ Answerable questions scored: 100
 Unanswerable questions (not scored yet): 0
 
 Hit@k: share of questions with at least one gold chunk in the top k
-  Hit@1: 0.700  (70/100, 95% CI 0.604 to 0.781)
-  Hit@2: 0.870  (87/100, 95% CI 0.790 to 0.922)
-  Hit@3: 0.910  (91/100, 95% CI 0.838 to 0.952)
-  Hit@4: 0.940  (94/100, 95% CI 0.875 to 0.972)
-  Hit@5: 0.940  (94/100, 95% CI 0.875 to 0.972)
-  MRR@5: 0.806  (average of 1/rank of the first gold chunk; 0 if missed)
+  Hit@1: 0.760  (76/100, 95% CI 0.668 to 0.833)
+  Hit@2: 0.880  (88/100, 95% CI 0.802 to 0.930)
+  Hit@3: 0.930  (93/100, 95% CI 0.863 to 0.966)
+  Hit@4: 0.960  (96/100, 95% CI 0.902 to 0.984)
+  Hit@5: 0.970  (97/100, 95% CI 0.915 to 0.990)
+  MRR@5: 0.846  (average of 1/rank of the first gold chunk; 0 if missed)
 
 Recall@k: average share of each question's gold chunks found in the top k
-  Recall@1: 0.663  | all gold found: 63/100 (95% CI 0.532 to 0.718)
-  Recall@2: 0.847  | all gold found: 82/100 (95% CI 0.733 to 0.883)
-  Recall@3: 0.900  | all gold found: 89/100 (95% CI 0.814 to 0.937)
-  Recall@4: 0.935  | all gold found: 93/100 (95% CI 0.863 to 0.966)
-  Recall@5: 0.935  | all gold found: 93/100 (95% CI 0.863 to 0.966)
+  Recall@1: 0.723  | all gold found: 69/100 (95% CI 0.594 to 0.772)
+  Recall@2: 0.847  | all gold found: 81/100 (95% CI 0.722 to 0.875)
+  Recall@3: 0.915  | all gold found: 90/100 (95% CI 0.826 to 0.945)
+  Recall@4: 0.950  | all gold found: 94/100 (95% CI 0.875 to 0.972)
+  Recall@5: 0.960  | all gold found: 95/100 (95% CI 0.888 to 0.978)
 
-Missed, no gold chunk in the top 5: q018, q051, q064, q087, q092, q093
-Incomplete, some gold chunks missing: q009
+Missed, no gold chunk in the top 5: q087, q092, q093
+Incomplete, some gold chunks missing: q002, q029
 
 Notes
   The 95% CI shows the uncertainty from having only a few questions; overlapping intervals

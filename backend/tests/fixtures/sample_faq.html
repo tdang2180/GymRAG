@@ -1,0 +1,52 @@
+<html><body>
+<header><p>Welcome to Sample Gym, find a club near you today.</p></header>
+<div class="content" role="main">
+  <h1 class="MainTitle">Questions about your membership?</h1>
+  <p>Save time by managing your account online. It is quick and easy.</p>
+  <p>Log in to your account and choose the "Prepay" option.</p>
+  <p>If you need to mail a payment, send it to<br/><b>PO Box 100, Springfield XX 00000</b></p>
+  <p>Write your member number on the check. Please do not send cash.</p>
+
+  <ul class="mainList">
+    <li><a class="modal-suspend" href="#">Pause My Membership</a></li>
+    <li><a class="modal-cancel" href="#">Cancel My Membership</a></li>
+  </ul>
+  <p>Select a Club</p>
+  <p>Loading ...</p>
+
+  <!-- Answers live in markup that CSS hides until a link is clicked. -->
+  <div class="noVisible">
+    <div class="pause">
+      <div class="pause-head">Pause My Membership</div>
+      <div class="pause-body">
+        <p>Pausing keeps your membership in place at a lower cost. It suits members who will be away for more than 30 days and pay more than $8 a month.</p>
+        <div class="h4">Club Memberships</div>
+        <p><b>Monthly members</b> may pause for as long as they like for a fee of $8 per month. If your next billing date is within 7 days, the pause starts with the following month.</p>
+        <p><b>Prepaid members</b> may pause for up to 6 months by paying a $30 pause fee. Your expiration date moves back by the length of the pause.</p>
+        <p><b>Weekly members</b> may not pause their memberships.</p>
+      </div>
+    </div>
+    <div class="cancel">
+      <div class="cancel-head">Cancel My Membership</div>
+      <div class="cancel-body">
+        <p>Most memberships renew every month and may be cancelled at any time by mailing a written notice, by visiting the front desk of your club, or through your online account.</p>
+        <p>A notice postmarked at least 4 business days before your next billing date should stop further charges. If it arrives later, you may be billed once more and that charge is refunded.</p>
+        <ul>
+          <li>Moving away? You can transfer to a club in your new area.</li>
+          <li>Another option is to pause your membership for $8 per month, or $30 if it is prepaid.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" role="dialog">
+    <div class="modal-header">
+      <button class="close" type="button">×</button>
+      <div class="h4 modal-head">Title</div>
+    </div>
+    <div class="modal-footer"><button type="button">Close</button></div>
+  </div>
+  <script>function showModal(name) { return document.getElementById(name); }</script>
+</div>
+<footer><p>Copyright Sample Gym, all rights reserved worldwide.</p></footer>
+</body></html>
