@@ -8,7 +8,7 @@ export function Hero({
   children,
 }: {
   onPick: (question: string) => void
-  /** True while the rate limit is cooling down. */
+  /** True while the rate limit is cooling down or the server is still preparing. */
   disabled: boolean
   children: ReactNode
 }) {

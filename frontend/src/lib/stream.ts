@@ -1,3 +1,5 @@
+import { API_URL } from './config'
+
 export type Source = {
   chunk_id: string
   source_url: string
@@ -21,10 +23,6 @@ const DEFAULT_RETRY_SECONDS = 60
 // front end answers 503 without CORS headers), so the cause can't be told apart.
 const OFFLINE_MESSAGE =
   'The backend API is currently offline to save cost. You can run it locally following the Github instructions.'
-
-// Where the API lives, e.g. https://gymrag-xyz.a.run.app. Leave it unset in
-// development so requests go to /api and the Vite proxy forwards them.
-const API_URL = (import.meta.env.VITE_API_URL ?? '').replace(/\/+$/, '')
 
 /**
  * POSTs the question and reads the server-sent events from the response body.

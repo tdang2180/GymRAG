@@ -1,5 +1,9 @@
 export const MAX_INPUT = 500
 
+// Where the API lives, e.g. https://gymrag-xyz.a.run.app. Leave it unset in
+// development so requests go to /api and the Vite proxy forwards them.
+export const API_URL = (import.meta.env.VITE_API_URL ?? '').replace(/\/+$/, '')
+
 export const SUGGESTIONS = [
   'How do I cancel my membership?',
   'How much does it cost to suspend my membership?',

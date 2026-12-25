@@ -4,6 +4,7 @@ import { MAX_INPUT } from '../lib/config'
 export function InputCard({
   value,
   busy,
+  preparing,
   cooldown,
   onChange,
   onSend,
@@ -11,6 +12,8 @@ export function InputCard({
 }: {
   value: string
   busy: boolean
+  /** True while the server is still fetching and embedding its data. */
+  preparing: boolean
   /** Seconds until the user can ask again after hitting the rate limit. */
   cooldown: number
   onChange: (value: string) => void
@@ -51,9 +54,18 @@ export function InputCard({
         className="block min-h-16 w-full resize-none bg-transparent p-4 text-base placeholder:text-faint focus:outline-none"
       />
       <div className="absolute right-2 bottom-2 flex items-center gap-2">
-        <span className="text-xs text-faint">
-          {cooldown > 0 ? `Try again in ${cooldown}s` : `${value.length}/${MAX_INPUT}`}
-        </span>
+        {preparing ? (
+          <span
+            role="status"
+            className="rounded-full border border-line bg-surface-hover px-3 py-1 text-xs text-muted"
+          >
+            Currently retrieving data, please wait.
+          </span>
+        ) : (
+          <span className="text-xs text-faint">
+            {cooldown > 0 ? `Try again in ${cooldown}s` : `${value.length}/${MAX_INPUT}`}
+          </span>
+        )}
         {busy ? (
           <button
             type="button"
@@ -66,7 +78,7 @@ export function InputCard({
         ) : (
           <button
             type="submit"
-            disabled={!value.trim() || cooldown > 0}
+            disabled={!value.trim() || cooldown > 0 || preparing}
             aria-label="Send message"
             className="flex h-8 w-8 items-center justify-center rounded-full bg-fg p-2 text-page transition enabled:hover:opacity-80 disabled:cursor-not-allowed disabled:bg-line disabled:text-faint"
           >

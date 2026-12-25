@@ -12,10 +12,12 @@ import { GYMS } from './lib/config'
 import { useTheme } from './lib/theme'
 import { useAutoScroll } from './lib/useAutoScroll'
 import { useChat } from './lib/useChat'
+import { useIndexStatus } from './lib/useIndexStatus'
 
 export default function App() {
   const { theme, toggle: toggleTheme } = useTheme()
   const { messages, busy, cooldown, send, stop, reset } = useChat()
+  const preparing = useIndexStatus()
   const { scrollRef, atBottom, onScroll, pin } = useAutoScroll(messages)
   const [input, setInput] = useState('')
   // Open by default on desktop; on phones and tablets it is a drawer that starts closed.
@@ -27,6 +29,8 @@ export default function App() {
   const empty = messages.length === 0
 
   function submit(question: string) {
+    // Enter and the suggestion buttons also come through here, not just the send button.
+    if (preparing) return
     if (send(question)) {
       setInput('')
       pin()
@@ -42,6 +46,7 @@ export default function App() {
     <InputCard
       value={input}
       busy={busy}
+      preparing={preparing}
       cooldown={cooldown}
       onChange={setInput}
       onSend={() => submit(input)}
@@ -78,7 +83,7 @@ export default function App() {
           >
             <div className="mx-auto flex min-h-full w-[90%] max-w-2xl flex-col justify-center py-8">
               {empty ? (
-                <Hero onPick={submit} disabled={cooldown > 0}>
+                <Hero onPick={submit} disabled={cooldown > 0 || preparing}>
                   {inputCard}
                 </Hero>
               ) : (
