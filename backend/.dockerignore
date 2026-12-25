@@ -1,0 +1,12 @@
+# Keep secrets and local-only files out of the build context.
+.env
+.gym_rag/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Not needed to run the API.
+eval/
+tests/
+Dockerfile
+.dockerignore

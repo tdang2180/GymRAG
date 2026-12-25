@@ -25,7 +25,7 @@ FETCH_TIMEOUT_SECONDS = 20
 MAX_CHUNK_WORDS = 280
 
 # Retrieval
-EMBEDDING_MODEL = "BAAI/bge-base-en-v1.5"
+EMBEDDING_MODEL = "microsoft/harrier-oss-v1-0.6b"
 # BGE models want this instruction in front of questions, but not in front of documents.
 QUERY_PROMPT = "Represent this sentence for searching relevant passages: "
 RETRIEVAL_TOP_K = 5
