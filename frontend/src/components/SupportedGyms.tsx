@@ -2,11 +2,11 @@
 export function SupportedGyms() {
   return (
     <p className="px-5 text-center text-sm sm:text-base">
-      A RAG chatbot with cited sources for{' '} everything
+      Citation-backed RAG chatbot for
       <span className="font-semibold"> LA Fitness</span>,{' '}
       <span className="opacity-40" title="Coming soon">
-        Planet Fitness, and 24 Hour Fitness
+        Planet Fitness and 24 Hour Fitness.
       </span>{' '}
     </p>
-  )
+  ) 
 }
