@@ -26,8 +26,11 @@ MAX_CHUNK_WORDS = 280
 
 # Retrieval
 EMBEDDING_MODEL = "microsoft/harrier-oss-v1-0.6b"
-# BGE models want this instruction in front of questions, but not in front of documents.
-QUERY_PROMPT = "Represent this sentence for searching relevant passages: "
+# Harrier wants this instruction in front of questions, but not in front of documents.
+QUERY_PROMPT = (
+    "Instruct: Given a web search query, retrieve relevant passages that answer the query\n"
+    "Query: "
+)
 RETRIEVAL_TOP_K = 5
 
 # RRF (reciprocal rank fusion)
